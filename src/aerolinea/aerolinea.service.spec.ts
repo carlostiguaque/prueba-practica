@@ -76,6 +76,16 @@ describe('AerolineaService', () => {
     await expect(service.create(futureAerolinea as AerolineaEntity)).rejects.toThrow(BusinessLogicException);
   });
 
+  it('should throw error if nombre is empty on create', async () => {
+    const emptyNombreAerolinea = { id: '1', nombre: '', fechaFundacion: new Date(Date.now() - 1) };
+    await expect(service.create(emptyNombreAerolinea as AerolineaEntity)).rejects.toThrow(BusinessLogicException);
+  });
+
+  it('should throw error if nombre is only spaces on create', async () => {
+    const spacesNombreAerolinea = { id: '1', nombre: '   ', fechaFundacion: new Date(Date.now() - 1) };
+    await expect(service.create(spacesNombreAerolinea as AerolineaEntity)).rejects.toThrow(BusinessLogicException);
+  });
+
   it('should update an existing aerolinea', async () => {
     const id = '1';
     const updated = { nombre: 'Actualizada', fechaFundacion: new Date(Date.now() - 1) };
@@ -90,6 +100,20 @@ describe('AerolineaService', () => {
   it('should throw error if fechaFundacion is in the future on update', async () => {
     const id = '1';
     const updated = { nombre: 'Futura', fechaFundacion: new Date(Date.now() + 1) };
+
+    await expect(service.update(id, updated as AerolineaEntity)).rejects.toThrow(BusinessLogicException);
+  });
+
+  it('should throw error if nombre is empty on update', async () => {
+    const id = '1';
+    const updated = { nombre: '', fechaFundacion: new Date(Date.now() - 1) };
+
+    await expect(service.update(id, updated as AerolineaEntity)).rejects.toThrow(BusinessLogicException);
+  });
+
+  it('should throw error if nombre is only spaces on update', async () => {
+    const id = '1';
+    const updated = { nombre: '   ', fechaFundacion: new Date(Date.now() - 1) };
 
     await expect(service.update(id, updated as AerolineaEntity)).rejects.toThrow(BusinessLogicException);
   });
