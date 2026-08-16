@@ -30,6 +30,10 @@ export class AerolineaService {
             throw new BusinessLogicException(`La fecha de fundación no puede ser mayor o igual a la fecha actual`, BusinessError.PRECONDITION_FAILED);
         }
 
+        if (!aerolinea.nombre || aerolinea.nombre.trim() === '') {
+            throw new BusinessLogicException(`El nombre de la aerolínea no puede estar vacío`, BusinessError.PRECONDITION_FAILED);
+        }
+
         return this.aerolineaRepository.save(aerolinea);
     }
 
@@ -37,6 +41,10 @@ export class AerolineaService {
 
         if (aerolinea.fechaFundacion >= new Date()) {
             throw new BusinessLogicException(`La fecha de fundación no puede ser mayor o igual a la fecha actual`, BusinessError.PRECONDITION_FAILED);
+        }
+
+        if (!aerolinea.nombre || aerolinea.nombre.trim() === '') {
+            throw new BusinessLogicException(`El nombre de la aerolínea no puede estar vacío`, BusinessError.PRECONDITION_FAILED);
         }
 
         
